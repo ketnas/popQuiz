@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>กำลังนำท่านเข้าสู่ระบบ PopQuiz...</title>
+  <script>
+    // ตรวจหาค่าแฮชรหัสห้องสอบ (เช่น #join-1234) และแนบส่งต่อไปยัง Cloud Run
+    const cloudRunUrl = "https://popquiz-app-813908026399.asia-southeast1.run.app/";
+    const targetUrl = cloudRunUrl + window.location.hash;
+    
+    // ทำการเปลี่ยนหน้าไปที่ Cloud Run ทันที
+    window.location.replace(targetUrl);
+  </script>
+</head>
+<body style="font-family: sans-serif; text-align: center; margin-top: 100px;">
+  <h2>กำลังนำคุณเข้าสู่ห้องสอบ PopQuiz... 🚀</h2>
+  <p>หากบราวเซอร์ไม่เปลี่ยนหน้าจออัตโนมัติ <a id="redirect-link" href="#">กรุณาคลิกที่นี่</a></p>
+  <script>
+    document.getElementById('redirect-link').href = cloudRunUrl + window.location.hash;
+  </script>
+</body>
+</html>
